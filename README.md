@@ -68,6 +68,10 @@ python extra/extract_frames.py videos/test/mi_video.mp4 --output frames --interv
 - Modelos de visión: [Roboflow](https://roboflow.com/)
 - Inspirado en proyectos de análisis deportivo y visualización avanzada.
 
+
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/naiik21/basketballAnalytics)
+
+
 ## Licencia
 
 MIT License.
