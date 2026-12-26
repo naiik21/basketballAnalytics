@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Procesador de Videos</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script>
+      function uploadVideo() {
+        const formData = new FormData()
+        const fileInput = document.getElementById('video')
+        formData.append('video', fileInput.files[0])
+
+        document.getElementById('progress').innerText = 'Procesando video...'
+        document.getElementById('download').innerHTML = ''
+
+        fetch('/upload', {
+          method: 'POST',
+          body: formData
+        }).then(() => {
+          const interval = setInterval(() => {
+            fetch('/progress')
+              .then((res) => res.json())
+              .then((data) => {
+                if (data.done) {
+                  clearInterval(interval)
+                  document.getElementById('progress').innerText = '¡Listo!'
+                  document.getElementById(
+                    'download'
+                  ).innerHTML = `<a href="/download/${data.filename}">Descargar resultado</a>`
+                }
+              })
+          }, 2000)
+        })
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Sube tu video</h1>
+    <input type="file" id="video" />
+    <button onclick="uploadVideo()">Procesar</button>
+    <p id="progress"></p>
+    <div id="download"></div>
+  </body>
+</html>
